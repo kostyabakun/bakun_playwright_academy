@@ -3,6 +3,9 @@ import { LoginPage } from "./login_page.ts";
 import { ProjectsPage } from "./projects_page.ts";
 
 export class DashboardPage {
+  assertProfileButtonVisibility(): any {
+    throw new Error("Method not implemented.");
+  }
   private readonly page: Page;
   private readonly profileButton: Locator;
   private readonly logoutButton: Locator;

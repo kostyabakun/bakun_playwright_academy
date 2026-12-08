@@ -1,4 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
+import dotenv from "dotenv";
+
+dotenv.config();
 
 /**
  * Read environment variables from file.
@@ -23,7 +26,7 @@ export default defineConfig({
   workers: process.env.CI ? 1 : undefined,
 
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: "html",
+  reporter: [["html"], ["list"]],
   timeout: 60_000, // ? Timeout na maximální dobu běhu 1 testu v ms. Pokud test trvá více než 60 sec., Playwright ho ukončí jako neúspěšných
   globalTimeout: 1 * 60 * 60 * 1000, // ? Timeout na dobu běhu všech testů. Zápis je udělaný pomocí násobků časových jednotek pro lepši čitelnost (h * m * s * ms)
   expect: {
