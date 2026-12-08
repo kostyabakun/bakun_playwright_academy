@@ -1,6 +1,6 @@
 // tests/learning/texts-dictionaries/dictionaries.spec.ts
 import { test } from "@playwright/test";
-import { pmtoolTexts } from "../../../assets/dictionaries/dictionary";
+import { pmtoolTexts } from "../../../assets/dictionaries/dictionaries.ts";
 import { LoginPage } from "../../../src/pages/pmtool/login_page.ts";
 
 test("Using Dictionaries to reuse Texts", async ({ page }) => {
