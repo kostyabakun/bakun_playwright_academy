@@ -68,7 +68,7 @@ test.describe("Asserts - Testing with Playwright", () => {
     await expect(
       errorDiv,
       "[NEG] Error div is not displayed",
-    ).not.toBeVisible(); // ? Varování je z ESlint, který nám doporučuje alternativní assert toBeHidden().
+    ).toBeHidden(); // ? Varování je z ESlint, který nám doporučuje alternativní assert toBeHidden().
   });
 });
 

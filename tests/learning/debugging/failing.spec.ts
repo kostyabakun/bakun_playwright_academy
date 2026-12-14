@@ -1,11 +1,11 @@
 // tests/learning/debugging/failing.spec.ts
 
-import { expect, test } from "@playwright/test";
-import { LoginPage } from "login_page.ts";
+import { test } from "@playwright/test";
+import { LoginPage } from "../../../src/pages/pmtool/login_page.ts";
 
 test("Failing", async ({ page }) => {
-  const loginPage = new LoginPage();
-  await page.goto("https://tredgate.com/pmtool");
+  const loginPage = new LoginPage(page);
+  await loginPage.open();
   //   expect(page.locator("#not_existing")).toBeVisible();
   await page.locator("#NoOo").click();
 });
