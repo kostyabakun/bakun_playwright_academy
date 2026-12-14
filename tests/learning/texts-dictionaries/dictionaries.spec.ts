@@ -13,5 +13,5 @@ test("Using Dictionaries to reuse Texts", async ({ page }) => {
     .open()
     .then((login) => login.assertLoginHeader(texts.login.header))
     .then((login) => login.login(username, password))
-    .then((dashboard) => dashboard.assertAppNameAnchor(appName));
+    .then((dashboard) => dashboard.assertAppNameAnchor(texts.dashboard.appName));
 });

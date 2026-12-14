@@ -3,13 +3,12 @@ import { LoginPage } from "./login_page.ts";
 import { ProjectsPage } from "./projects_page.ts";
 
 export class DashboardPage {
-  assertProfileButtonVisibility(): any {
-    throw new Error("Method not implemented.");
-  }
   private readonly page: Page;
   private readonly profileButton: Locator;
   private readonly logoutButton: Locator;
   private readonly notificationButton: Locator;
+  private readonly projectsButton: Locator;
+  private readonly appNameAnchor: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -17,6 +16,22 @@ export class DashboardPage {
     this.logoutButton = this.page.locator("#logout");
     this.notificationButton = this.page.locator("#user_notifications_report");
     this.projectsButton = this.page.locator("#Projects");
+    this.appNameAnchor = this.page.locator("a.navbar-brand");
+  }
+
+  async assertProfileButtonVisibility() {
+    await expect(
+      this.profileButton,
+      "Profile Button is Visible",
+    ).toBeVisible();
+    return this;
+  }
+
+  async assertAppNameAnchor(appName: string) {
+    await expect(this.appNameAnchor, "App Name Anchor has Text").toHaveText(
+      appName,
+    );
+    return this;
   }
 
   async clickProfile() {
